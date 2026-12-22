@@ -1,5 +1,5 @@
 {
-  "name": "rqeim-cloud",
+  "name": "rqeim",
   "displayName": "Rqeim",
   "version": "1.2.0",
   "description": "Manage the applications on your Rqeim account: environments, previews, logs, domains, health and backups.",
@@ -8,8 +8,8 @@
     "email": "support@rqeim.com",
     "url": "https://rqeim.com"
   },
-  "homepage": "https://github.com/Rqeim/rqeim-cloud-mcp",
-  "repository": "https://github.com/Rqeim/rqeim-cloud-mcp",
+  "homepage": "https://github.com/Rqeim/rqeim-mcp",
+  "repository": "https://github.com/Rqeim/rqeim-mcp",
   "keywords": [
     "deploy",
     "docker",

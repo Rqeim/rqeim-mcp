@@ -4,7 +4,7 @@ Two ways to use Rqeim from n8n.
 
 ## 1. Health digest (works today, no MCP)
 
-`rqeim-cloud-health-digest.json` — import it in n8n (**Workflows → Import from File**), then set:
+`rqeim-health-digest.json` — import it in n8n (**Workflows → Import from File**), then set:
 
 | Where | What |
 | --- | --- |

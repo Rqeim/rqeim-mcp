@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "rqeim-cloud": {
+    "rqeim": {
       "type": "http",
       "url": "https://app.rqeim.com/mcp"
     }

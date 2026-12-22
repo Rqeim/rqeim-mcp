@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "rqeim-cloud",
+  "name": "rqeim",
   "version": "1.1.0",
   "description": "Deploy, preview and diagnose the applications in a Rqeim account, and read their logs, health and backups.",
   "author": {
@@ -8,8 +8,8 @@
     "email": "support@rqeim.com",
     "url": "https://rqeim.com"
   },
-  "homepage": "https://github.com/Rqeim/rqeim-cloud-mcp",
-  "repository": "https://github.com/Rqeim/rqeim-cloud-mcp",
+  "homepage": "https://github.com/Rqeim/rqeim-mcp",
+  "repository": "https://github.com/Rqeim/rqeim-mcp",
   "license": "MIT",
   "keywords": [
     "deploy",

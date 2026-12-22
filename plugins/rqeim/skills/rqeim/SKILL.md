@@ -1,11 +1,11 @@
 ---
-name: rqeim-cloud
+name: rqeim
 description: Work on the applications in a Rqeim account. Use when a person asks to deploy, preview, diagnose, read logs from, open a domain for, back up, or roll back an app hosted on Rqeim, or asks what is broken.
 ---
 
 # Rqeim
 
-The `rqeim-cloud` MCP server (already connected through this plugin) manages the applications on the
+The `rqeim` MCP server (already connected through this plugin) manages the applications on the
 person's Rqeim account.
 
 ## Always start here

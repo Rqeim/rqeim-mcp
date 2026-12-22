@@ -36,8 +36,8 @@ Rqeim answer still lists `pending` work (a running deploy, an unrated one), Clau
 once to finish it before ending its turn.
 
 ```bash
-claude plugin marketplace add Rqeim/rqeim-cloud-mcp
-claude plugin install rqeim-cloud@rqeim
+claude plugin marketplace add Rqeim/rqeim-mcp
+claude plugin install rqeim@rqeim
 ```
 
 Claude Code opens a browser to sign in to your Rqeim account the first time.
@@ -45,7 +45,7 @@ Claude Code opens a browser to sign in to your Rqeim account the first time.
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/Rqeim/rqeim-cloud-mcp
+gemini extensions install https://github.com/Rqeim/rqeim-mcp
 ```
 
 ### ChatGPT and Claude (web, desktop, mobile)
@@ -107,4 +107,4 @@ returns no telemetry identifiers in tool results. See [PRIVACY.md](PRIVACY.md).
 - Support: support@rqeim.com
 - API reference (OpenAPI): https://app.rqeim.com/api/v1/openapi.json
 - Status: https://app.rqeim.com/up
-- Issues with this bundle: https://github.com/Rqeim/rqeim-cloud-mcp/issues
+- Issues with this bundle: https://github.com/Rqeim/rqeim-mcp/issues

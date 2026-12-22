@@ -16,7 +16,7 @@ cp "$root/openai/mcp.json" "$stage/mcp.json"
 cp -R "$root/openai/assets" "$stage/assets"
 rm -f "$stage/assets/README.md"
 mkdir -p "$stage/skills"
-cp -R "$root/plugins/rqeim-cloud/skills/." "$stage/skills/"
+cp -R "$root/plugins/rqeim/skills/." "$stage/skills/"
 
 for asset in icon.png logo.png; do
   [ -f "$stage/assets/$asset" ] || { echo "missing openai/assets/$asset" >&2; exit 1; }
@@ -24,7 +24,7 @@ done
 
 mkdir -p "$out"
 version="$(node -e "process.stdout.write(require('$root/openai/plugin.json').version)")"
-zip_path="$out/rqeim-cloud-plugin-$version.zip"
+zip_path="$out/rqeim-plugin-$version.zip"
 rm -f "$zip_path"
 # -X: no extra attributes, so the archive holds nothing but the files above.
 (cd "$stage" && zip -qrX "$zip_path" .)

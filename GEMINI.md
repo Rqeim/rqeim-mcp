@@ -1,6 +1,6 @@
 # Rqeim
 
-The `rqeim-cloud` MCP server manages the applications on the person's Rqeim account. The
+The `rqeim` MCP server manages the applications on the person's Rqeim account. The
 server signs in through the browser the first time it is used.
 
 ## Before you change anything
