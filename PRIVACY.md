@@ -1,15 +1,15 @@
-# Rqeim Cloud MCP — privacy policy
+# Rqeim MCP — privacy policy
 
-The canonical, published version of this policy is at `https://cloud.rqeim.com/privacy` (Arabic and
+The canonical, published version of this policy is at `https://app.rqeim.com/privacy` (Arabic and
 English on one page), live since 14 November 2026.
 
-This policy covers the Rqeim Cloud MCP server at `https://cloud.rqeim.com/mcp`, which lets an AI
-assistant (for example ChatGPT, Claude, Gemini CLI, Claude Code, Codex) act on a Rqeim Cloud account
+This policy covers the Rqeim MCP server at `https://app.rqeim.com/mcp`, which lets an AI
+assistant (for example ChatGPT, Claude, Gemini CLI, Claude Code, Codex) act on a Rqeim account
 on behalf of the person who connected it.
 
 ## Who we are
 
-Rqeim Cloud is operated by Rqeim. Contact: support@rqeim.com.
+The service is operated by Rqeim. Contact: support@rqeim.com.
 
 ## What we collect
 
@@ -46,7 +46,7 @@ We do not use tool calls or their results for advertising, profiling, or trainin
 
 ## Where it is stored and for how long
 
-Data lives on servers we operate, in the region shown in the Rqeim Cloud dashboard.
+Data lives on servers we operate, in the region shown in the Rqeim dashboard.
 
 | Data | Retention |
 | --- | --- |

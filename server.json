@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.rqeim/cloud",
-  "title": "Rqeim Cloud",
-  "description": "Deploy, preview and diagnose the apps on your Rqeim Cloud account.",
-  "version": "1.0.0",
-  "websiteUrl": "https://cloud.rqeim.com",
+  "title": "Rqeim",
+  "description": "Deploy, preview and diagnose the apps on your Rqeim account.",
+  "version": "1.1.0",
+  "websiteUrl": "https://app.rqeim.com",
   "repository": {
     "url": "https://github.com/Rqeim/rqeim-cloud-mcp",
     "source": "github"
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://cloud.rqeim.com/mcp"
+      "url": "https://app.rqeim.com/mcp"
     }
   ]
 }

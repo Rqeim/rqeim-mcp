@@ -3,7 +3,7 @@
   "mcpServers": {
     "rqeim-cloud": {
       "type": "streamable-http",
-      "url": "https://cloud.rqeim.com/mcp/directory",
+      "url": "https://app.rqeim.com/mcp",
       "extensions": {
         "com.openai": {
           "auth": {

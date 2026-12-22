@@ -14,8 +14,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG = os.path.join(ROOT, "openai")
-DIRECTORY_TOOLS_FILE = os.path.join(
-    ROOT, "..", "cloud.rqeim.com", "app", "operations", "mcp.ts"
+LISTED_TOOLS_FILE = os.path.join(
+    ROOT, "..", "app.rqeim.com", "app", "cloud", "operations", "mcp.ts"
 )
 
 CATEGORIES = {
@@ -47,14 +47,17 @@ def contrast(hex_color, other):
     return (hi + 0.05) / (lo + 0.05)
 
 
-def directory_tool_names():
+def listed_tool_names():
     try:
-        src = open(DIRECTORY_TOOLS_FILE, encoding="utf-8").read()
+        src = open(LISTED_TOOLS_FILE, encoding="utf-8").read()
     except OSError:
-        warn("cloud.rqeim.com not checked out next to this repo: skipped the tool-name cross-check")
+        warn("app.rqeim.com not checked out next to this repo: skipped the tool-name cross-check")
         return None
-    block = re.search(r"export const DIRECTORY_TOOLS = \[(.*?)\] as const", src, re.S)
-    return set(re.findall(r"'([a-z0-9_]+)'", block.group(1))) if block else None
+    block = re.search(r"export const ESSENTIAL_TOOLS = \[(.*?)\] as const", src, re.S)
+    if not block:
+        warn("ESSENTIAL_TOOLS not found in mcp.ts: skipped the tool-name cross-check")
+        return None
+    return set(re.findall(r"'([a-z0-9_]+)'", block.group(1))) | {"apropos", "call_read_tool", "call_tool"}
 
 
 def main():
@@ -177,7 +180,7 @@ def main():
         fail(f"exactly five positive test cases are required, found {len(positive)}")
     if len(negative) != 3:
         fail(f"exactly three negative test cases are required, found {len(negative)}")
-    known = directory_tool_names()
+    known = listed_tool_names()
     for index, case in enumerate(positive, 1):
         for field in ("description", "prompt", "tools_triggered", "expected_behavior"):
             if not case.get(field):
@@ -185,7 +188,7 @@ def main():
         if known is not None:
             for tool in [t.strip() for t in case.get("tools_triggered", "").split(",") if t.strip()]:
                 if tool not in known:
-                    fail(f"positive case {index}: {tool} is not on the directory surface")
+                    fail(f"positive case {index}: {tool} is not listed at /mcp")
     for index, case in enumerate(negative, 1):
         for field in ("description", "prompt"):
             if not case.get(field):

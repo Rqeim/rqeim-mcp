@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rqeim Cloud: do not end the turn while the last Rqeim answer still lists unfinished work.
+# Rqeim: do not end the turn while the last Rqeim answer still lists unfinished work.
 # Every Rqeim answer about a project carries "pending": [] when nothing is left, or the steps
 # that are. This reads the newest one in the transcript; a non-empty list asks the agent to
 # go on once. A second stop in a row is let through, so the agent can always end the turn by

@@ -1,5 +1,5 @@
 {
-  "name": "Rqeim Cloud \u2014 what is broken right now",
+  "name": "Rqeim \u2014 what is broken right now",
   "nodes": [
     {
       "parameters": {
@@ -23,7 +23,7 @@
     },
     {
       "parameters": {
-        "url": "https://cloud.rqeim.com/api/v1/health",
+        "url": "https://app.rqeim.com/api/v1/health",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "options": {
@@ -31,18 +31,18 @@
         }
       },
       "id": "1a2b3c4d-0002-4000-8000-000000000002",
-      "name": "Rqeim Cloud health",
+      "name": "Rqeim health",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
         240,
         0
       ],
-      "notes": "Header Auth credential: Name = Authorization, Value = Bearer <your Rqeim Cloud API token>."
+      "notes": "Header Auth credential: Name = Authorization, Value = Bearer <your Rqeim API token>."
     },
     {
       "parameters": {
-        "jsCode": "// The API answers { data: { problems: [...] } }; older answers carry the payload directly.\nconst body = $input.first().json.data ?? $input.first().json\nconst problems = Array.isArray(body.problems) ? body.problems : []\nconst lines = problems.map((p) => {\n  const where = [p.project, p.environment].filter(Boolean).join(' / ')\n  const what = p.detail ? ` (${p.detail})` : ''\n  return `- ${p.kind}${where ? ` ${where}` : ''}${what}`\n})\nreturn [{\n  json: {\n    count: problems.length,\n    text: problems.length\n      ? `Rqeim Cloud: ${problems.length} problem(s)\\n${lines.join('\\n')}`\n      : 'Rqeim Cloud: everything is healthy.',\n  },\n}]"
+        "jsCode": "// The API answers { data: { problems: [...] } }; older answers carry the payload directly.\nconst body = $input.first().json.data ?? $input.first().json\nconst problems = Array.isArray(body.problems) ? body.problems : []\nconst lines = problems.map((p) => {\n  const where = [p.project, p.environment].filter(Boolean).join(' / ')\n  const what = p.detail ? ` (${p.detail})` : ''\n  return `- ${p.kind}${where ? ` ${where}` : ''}${what}`\n})\nreturn [{\n  json: {\n    count: problems.length,\n    text: problems.length\n      ? `Rqeim: ${problems.length} problem(s)\\n${lines.join('\\n')}`\n      : 'Rqeim: everything is healthy.',\n  },\n}]"
       },
       "id": "1a2b3c4d-0003-4000-8000-000000000003",
       "name": "Build the message",
@@ -113,14 +113,14 @@
       "main": [
         [
           {
-            "node": "Rqeim Cloud health",
+            "node": "Rqeim health",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Rqeim Cloud health": {
+    "Rqeim health": {
       "main": [
         [
           {

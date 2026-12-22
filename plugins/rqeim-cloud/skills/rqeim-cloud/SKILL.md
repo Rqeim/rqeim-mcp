@@ -1,16 +1,16 @@
 ---
 name: rqeim-cloud
-description: Work on the applications in a Rqeim Cloud account. Use when a person asks to deploy, preview, diagnose, read logs from, open a domain for, back up, or roll back an app hosted on Rqeim Cloud, or asks what is broken.
+description: Work on the applications in a Rqeim account. Use when a person asks to deploy, preview, diagnose, read logs from, open a domain for, back up, or roll back an app hosted on Rqeim, or asks what is broken.
 ---
 
-# Rqeim Cloud
+# Rqeim
 
 The `rqeim-cloud` MCP server (already connected through this plugin) manages the applications on the
-person's Rqeim Cloud account.
+person's Rqeim account.
 
 ## Always start here
 
-Call `read_guide` once in a conversation. It is the current and complete description of the workflow
+Call `man` once in a conversation. It is the current and complete description of the workflow
 and of the rules, and the service keeps it up to date — never save a copy of it, never trust a copy
 you saved earlier.
 
@@ -21,26 +21,26 @@ you saved earlier.
   own machines, and its own preview addresses. A long-lived environment is the normal place for
   private data or a different migration; otherwise delete it when the work is done.
 - **Production**: follows the default branch. A push to it deploys by itself.
-- **Machine**: the isolated VM behind an environment (one for code, one for data when the project
-  declares a database).
 
 ## The loop
 
-1. **Read.** `list_projects`, `get_project`, `list_environments`. When the person says something is
-   broken, start with `get_projects_health` instead of guessing.
-2. **Change in a copy.** `create_environment`, then `workspace_shell` (waits for a long command),
-   `workspace_view`, `workspace_edit`. Several pieces of work can share one copy, each on its own
-   port with `add_preview`.
-3. **See it.** Look at the preview, not at production. `read_environment_logs` when it does not come
+1. **Read.** `ls`, `stat`, `ps` (a project's environments). When the person says something is
+   broken, start with `systemctl_failed` instead of guessing.
+2. **Change in a copy.** `fork`, then `bash` or `batch` (several reads, edits and commands in one
+   call). `runlevel` chooses what the copy runs, and `ip_set` gives it a preview address.
+3. **See it.** Look at the preview, not at production. `journalctl` when it does not come
    up.
-4. **Publish or discard.** `finish_task` pushes the commit to the production branch fast-forward and
-   deploys, then removes the copy; `delete_environment` discards it. Both need the person's explicit
+4. **Publish or discard.** `merge` pushes the commit to the production branch fast-forward and
+   deploys, then removes the copy; `rmfork` discards it. Both need the person's explicit
    permission in the conversation.
+
+Only the main tools are listed: find any other (domains, environment variables, backups, rollback)
+with `apropos`, then run it with `call_read_tool` (reads) or `call_tool` (changes).
 
 ## Rules that are easy to get wrong
 
 - A change never happens inside the request: it is queued and returns a task key. Follow it with
-  `get_task` (it waits up to 80 seconds). Honour `retryAfterSeconds`. Do not call the same change
+  `wait` (it waits up to 80 seconds). Honour `retryAfterSeconds`. Do not call the same change
   again while its task is queued or running: repeats cancel each other.
 - Every write takes a `requestId`; it is generated for you when omitted and returned in the result.
   Reuse the same `requestId` only to retry the same intent.
@@ -51,8 +51,8 @@ you saved earlier.
 
 ## Times
 
-A redeploy takes 10–40 seconds; a first deploy about a minute; a copy is ready in about 25 seconds.
-Allow up to 20 minutes before calling a task stuck.
+`wait` returns `usualSeconds`, how long that kind of task usually takes. Allow up to 20 minutes
+before calling a task stuck.
 
 ## Dates and numbers
 
