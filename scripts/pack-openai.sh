@@ -8,6 +8,7 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root/dist"
+node "$root/scripts/version.mjs"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 

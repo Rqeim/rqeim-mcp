@@ -9,7 +9,6 @@
       "name": "rqeim",
       "source": "./plugins/rqeim",
       "description": "Manage the applications on your Rqeim account: environments, previews, logs, domains, health and backups.",
-      "version": "1.2.0",
       "homepage": "https://github.com/Rqeim/rqeim-mcp",
       "category": "development"
     }

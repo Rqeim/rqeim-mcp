@@ -2,7 +2,8 @@
   "mcpServers": {
     "rqeim": {
       "type": "http",
-      "url": "https://app.rqeim.com/mcp"
+      "url": "https://app.rqeim.com/mcp",
+      "headers": { "x-rqeim-plugin": "claude/1.3.0" }
     }
   }
 }

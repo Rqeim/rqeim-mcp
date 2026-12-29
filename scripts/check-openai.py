@@ -15,7 +15,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG = os.path.join(ROOT, "openai")
 LISTED_TOOLS_FILE = os.path.join(
-    ROOT, "..", "app.rqeim.com", "app", "cloud", "operations", "mcp.ts"
+    ROOT, "..", "..", "Rqeim", "app.rqeim.com", "app", "cloud", "operations", "mcp_catalog.ts"
 )
 
 CATEGORIES = {
@@ -51,11 +51,11 @@ def listed_tool_names():
     try:
         src = open(LISTED_TOOLS_FILE, encoding="utf-8").read()
     except OSError:
-        warn("app.rqeim.com not checked out next to this repo: skipped the tool-name cross-check")
+        warn("app.rqeim.com not checked out beside this repo: skipped the tool-name cross-check")
         return None
     block = re.search(r"export const ESSENTIAL_TOOLS = \[(.*?)\] as const", src, re.S)
     if not block:
-        warn("ESSENTIAL_TOOLS not found in mcp.ts: skipped the tool-name cross-check")
+        warn("ESSENTIAL_TOOLS not found in mcp_catalog.ts: skipped the tool-name cross-check")
         return None
     return set(re.findall(r"'([a-z0-9_]+)'", block.group(1))) | {"apropos", "call_read_tool", "call_tool"}
 
