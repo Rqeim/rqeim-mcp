@@ -85,8 +85,9 @@ follow it with `wait`.
 
 Tools are named after Linux commands: `ls` and `stat` (projects), `systemctl_failed` (what is broken),
 `fork` (open a copy), `bash` and `batch` (work in it), `journalctl` (logs), `merge` (publish), `rmfork`
-(discard), `wait` (follow a task), `man` (the guide). Only the main tools are listed: `apropos` finds
-any other, and `call_read_tool` (reads) or `call_tool` (changes) runs it.
+(discard), `wait` (follow a task), `man` (the guide). The server lists three tools
+that do not change: `apropos` finds every other one, and `call_read_tool` (reads) or `call_tool`
+(changes) runs it, so a new tool reaches you with nothing to update.
 
 Call `man` before the first change: it is the current, complete description of the workflow and
 the rules (written for the model, kept up to date by the service).

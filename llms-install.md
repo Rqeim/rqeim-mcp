@@ -39,9 +39,10 @@ there; there is no other key.
 
 ## What the tools do
 
-Tools are named after Linux commands. The main ones are listed; `apropos` finds any other (domains,
-environment variables, backups, rollback, balance and invoices), and `call_read_tool` (reads) or
-`call_tool` (changes) runs it. Never guess a name. Tools that destroy something or touch production
+The server lists three tools that do not change: `apropos` finds every other one, and
+`call_read_tool` (reads) or `call_tool` (changes) runs it. Call `apropos` with nothing first: it
+answers how to work, the tools used most with their inputs, and the map of the rest. Tools are named
+after Linux commands; never guess a name. Tools that destroy something or touch production
 require the user's explicit confirmation (`confirm: true`).
 
 - Read-only: `man` (the guide, read it first), `ls`, `stat`, `systemctl_failed` (what is broken),

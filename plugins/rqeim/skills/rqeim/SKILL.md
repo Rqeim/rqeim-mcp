@@ -34,8 +34,9 @@ you saved earlier.
    deploys, then removes the copy; `rmfork` discards it. Both need the person's explicit
    permission in the conversation.
 
-Only the main tools are listed: find any other (domains, environment variables, backups, rollback)
-with `apropos`, then run it with `call_read_tool` (reads) or `call_tool` (changes).
+These tools are not listed: call `apropos` with nothing first, for how to work, the tools used most
+with their inputs, and the map of the rest (domains, environment variables, backups, rollback). Run
+each with `call_read_tool` (reads) or `call_tool` (changes).
 
 ## Rules that are easy to get wrong
 

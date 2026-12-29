@@ -23,8 +23,8 @@ deploys by itself.
 3. Publish with `merge` (it pushes and deploys) or discard with `rmfork`. Both need
    the person's explicit permission in the conversation.
 
-Only the main tools are listed: find any other with `apropos`, then run it with `call_read_tool`
-(reads) or `call_tool` (changes).
+These tools are not listed: call `apropos` with nothing first, for how to work and the tools used
+most with their inputs, then run each with `call_read_tool` (reads) or `call_tool` (changes).
 
 ## Rules
 

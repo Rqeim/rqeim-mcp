@@ -3,7 +3,7 @@
   "name": "com.rqeim/mcp",
   "title": "Rqeim",
   "description": "Deploy, preview and diagnose the apps on your Rqeim account.",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "websiteUrl": "https://app.rqeim.com",
   "repository": {
     "url": "https://github.com/Rqeim/rqeim-mcp",
